@@ -1,0 +1,154 @@
+.main {
+    padding-top: 104px;
+}
+
+/* Hero */
+.hero {
+    padding: var(--space-16) var(--space-4) var(--space-12);
+    text-align: center;
+}
+
+.hero h1 {
+    margin-top: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: var(--text-lg);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Quick Links */
+.quickLinks {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(1, 1fr);
+}
+
+@media (min-width: 768px) {
+    .quickLinks {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .quickLinks {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.quickCard {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    text-decoration: none;
+}
+
+.quickCard h3 {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-1);
+}
+
+.quickCard p {
+    font-size: var(--text-sm);
+    margin: 0;
+}
+
+/* Categories */
+.categories {
+    background: linear-gradient(180deg, transparent 0%, rgba(30, 41, 59, 0.3) 100%);
+}
+
+.category {
+    margin-bottom: var(--space-12);
+}
+
+.category:last-child {
+    margin-bottom: 0;
+}
+
+.category h2 {
+    font-size: var(--text-xl);
+    color: var(--cyan);
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.docGrid {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(1, 1fr);
+}
+
+@media (min-width: 768px) {
+    .docGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .docGrid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.docItem {
+    display: block;
+    padding: var(--space-4);
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.docItem:hover {
+    border-color: var(--cyan);
+    transform: translateY(-2px);
+}
+
+.docItem h3 {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-1);
+    color: var(--text-primary);
+}
+
+.docItem p {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* Help Section */
+.help {
+    background: transparent;
+}
+
+.helpCard {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    padding: var(--space-10);
+}
+
+.helpCard h2 {
+    margin-bottom: var(--space-4);
+}
+
+.helpCard p {
+    color: var(--text-muted);
+    margin-bottom: var(--space-6);
+}
+
+.helpButtons {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+    flex-wrap: wrap;
+}
