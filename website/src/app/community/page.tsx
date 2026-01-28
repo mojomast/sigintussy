@@ -24,7 +24,7 @@ export default function CommunityPage() {
                         <h2>Join the Conversation</h2>
                         <div className={styles.channelGrid}>
                             <a
-                                href="https://discord.gg/sigintussy"
+                                href="https://discord.gg/6b2Ej3rS3q"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className={`card ${styles.channelCard}`}

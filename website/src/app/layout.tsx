@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SIGINTUSSY - Federated Signals Intelligence Network",
-  description: "Deploy sensors, share observations, access collective intelligence. Open source, federated, community-run signals intelligence for researchers, builders, and communities.",
-  keywords: ["SIGINT", "signals intelligence", "RF", "mesh network", "open source", "federated", "LoRa", "SDR", "wireless"],
-  authors: [{ name: "SIGINTUSSY Team" }],
+  title: "The Ussyverse - Democratizing AI DevOps",
+  description: "The foundation for autonomous development. Home of DevUssy, Ralphussy, and SIGINTUSSY. Open patterns for the AI age.",
+  keywords: ["AI DevOps", "DevUssy", "Ralphussy", "SIGINTUSSY", "autonomous agents", "open source"],
+  authors: [{ name: "The Ussyverse Foundation" }],
   openGraph: {
-    title: "SIGINTUSSY - Federated Signals Intelligence Network",
-    description: "Turn your city into a signals intelligence network. Contribute observations, get access to everyone else's.",
-    url: "https://sigintussy.com",
-    siteName: "SIGINTUSSY",
+    title: "The Ussyverse - Democratizing AI DevOps",
+    description: "The foundation for autonomous development. Join the revolution.",
+    url: "https://ussy.host",
+    siteName: "The Ussyverse",
     type: "website",
     images: [
       {
@@ -23,8 +23,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SIGINTUSSY - Federated Signals Intelligence Network",
-    description: "Deploy sensors, share observations, access collective intelligence.",
+    title: "The Ussyverse",
+    description: "Democratizing AI DevOps.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -40,7 +40,32 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
+      <body data-theme="nebula">
+        {/* Ussyverse Glow Orbs */}
+        <div className="glow-orb" style={{ top: '10%', left: '5%' }} />
+        <div className="glow-orb magenta" style={{ top: '60%', right: '10%' }} />
+        <div className="glow-orb green" style={{ bottom: '20%', left: '30%' }} />
+
+        {/* Cyberpunk Grid Background */}
+        <div className="cyberpunk-grid" />
+
+        {/* Floating Particles */}
+        <div className="particles">
+          {Array.from({ length: 20 }).map((_, i) => (
+            <div
+              key={i}
+              className="particle"
+              style={{
+                left: `${Math.random() * 100}%`,
+                animationDelay: `${Math.random() * 15}s`,
+                animationDuration: `${15 + Math.random() * 10}s`,
+              }}
+            />
+          ))}
+        </div>
+
+        <div className="digital-rain" />
+        <div className="scanlines" />
         {/* Development Warning Banner */}
         <div className="alert-banner">
           ⚠️ <strong>EXPERIMENTAL PROJECT</strong> - SIGINTUSSY is under active development. APIs and features may change.{" "}

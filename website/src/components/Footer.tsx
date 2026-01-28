@@ -10,8 +10,8 @@ const footerLinks = {
     ],
     community: [
         { href: "https://github.com/mojomast/sigintussy", label: "GitHub", external: true },
-        { href: "https://discord.gg/sigintussy", label: "Discord", external: true },
-        { href: "https://twitter.com/sigintussy", label: "Twitter", external: true },
+        { href: "https://discord.gg/6b2Ej3rS3q", label: "Ussyverse Discord", external: true },
+        { href: "https://ussy.host", label: "Ussyverse Home", external: true },
         { href: "/community", label: "Contributors" },
     ],
     legal: [
@@ -31,15 +31,15 @@ export default function Footer() {
                     {/* Brand Column */}
                     <div className={styles.brand}>
                         <Link href="/" className={styles.logo}>
-                            <span className={styles.logoIcon}>⚡</span>
-                            <span className={styles.logoText}>SIGINTUSSY</span>
+                            <span className={styles.logoIcon}>🌌</span>
+                            <span className={styles.logoText}>USSYVERSE</span>
                         </Link>
                         <p className={styles.tagline}>
-                            Federated signals intelligence for researchers, builders, and
-                            communities. The mesh goes brrrrrrr. 🛰️
+                            The Foundation for Autonomous Development.
+                            Home of DevUssy, Ralphussy, and global open source initiatives.
                         </p>
                         <div className={styles.badges}>
-                            <span className="badge badge-warning">⚠️ Experimental</span>
+                            <span className="badge badge-warning">⚠️ The Ussyverse is Expanding</span>
                         </div>
                     </div>
 
@@ -94,9 +94,12 @@ export default function Footer() {
 
                 {/* Bottom Bar */}
                 <div className={styles.bottom}>
+                    <p className={styles.ussyTagline}>
+                        THE USSYVERSE // SIGINTUSSY // OPEN PATTERNS // NO SAAS
+                    </p>
                     <p>
-                        © {new Date().getFullYear()} SIGINTUSSY. Open source under MIT License.
-                        Made with 💙 in Baie-Comeau, Québec.
+                        © {new Date().getFullYear()} The Ussyverse Foundation. Open source under MIT License.
+                        Made with 💜 by mojomast.
                     </p>
                     <p className={styles.version}>
                         <code>v0.1.0-alpha</code>

@@ -5,11 +5,9 @@ import { useState } from "react";
 import styles from "./Header.module.css";
 
 const navLinks = [
-    { href: "/docs", label: "Documentation" },
-    { href: "/get-started", label: "Get Started" },
-    { href: "/community", label: "Community" },
-    { href: "/blog", label: "Blog" },
-    { href: "/about", label: "About" },
+    { href: "/#projects", label: "Projects" },
+    { href: "https://discord.gg/6b2Ej3rS3q", label: "Community" },
+    { href: "/docs", label: "Docs" },
 ];
 
 export default function Header() {
@@ -20,8 +18,9 @@ export default function Header() {
             <div className={styles.container}>
                 {/* Logo */}
                 <Link href="/" className={styles.logo}>
-                    <span className={styles.logoIcon}>⚡</span>
-                    <span className={styles.logoText}>SIGINTUSSY</span>
+                    <span className={styles.logoIcon}>🌌</span>
+                    <span className={styles.logoText}>USSYVERSE</span>
+                    <span className={styles.ussyBadge}>FOUNDATION</span>
                 </Link>
 
                 {/* Desktop Navigation */}
@@ -36,7 +35,7 @@ export default function Header() {
                 {/* CTA Button */}
                 <div className={styles.actions}>
                     <a
-                        href="https://github.com/mojomast/sigintussy"
+                        href="https://github.com/mojomast"
                         target="_blank"
                         rel="noopener noreferrer"
                         className={styles.githubLink}
@@ -46,9 +45,9 @@ export default function Header() {
                         </svg>
                         <span>GitHub</span>
                     </a>
-                    <Link href="/get-started" className="btn btn-primary btn-sm">
-                        Deploy Node
-                    </Link>
+                    <a href="https://discord.gg/6b2Ej3rS3q" className="btn btn-primary btn-sm">
+                        Join Ussyverse
+                    </a>
                 </div>
 
                 {/* Mobile Menu Toggle */}
@@ -74,7 +73,7 @@ export default function Header() {
                             </Link>
                         ))}
                         <a
-                            href="https://github.com/mojomast/sigintussy"
+                            href="https://github.com/mojomast"
                             target="_blank"
                             rel="noopener noreferrer"
                             className={styles.mobileLink}

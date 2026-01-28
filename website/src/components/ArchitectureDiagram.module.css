@@ -1,0 +1,134 @@
+.diagram {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    padding: 2rem 0;
+}
+
+.layer {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.layer:hover {
+    border-color: var(--cyan);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.1);
+}
+
+.layerHeader {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 1rem;
+}
+
+.layerLabel {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background: rgba(56, 189, 248, 0.1);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-full);
+}
+
+.layerTitle {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-left: 1rem;
+    color: var(--text-primary);
+}
+
+.layerContent {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .layerContent {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.item {
+    background: rgba(15, 23, 42, 0.5);
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.itemIcon {
+    font-size: 1.5rem;
+}
+
+.itemText h4 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+    color: var(--text-primary);
+}
+
+.itemText p {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Connectors */
+.connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2rem;
+    position: relative;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+}
+
+.connector::before,
+.connector::after {
+    content: '';
+    position: absolute;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--cyan-dark), transparent);
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0.5;
+}
+
+.connector::after {
+    height: 50%;
+    top: 0;
+    background: var(--cyan-dark);
+}
+
+/* Specific Layer Styles */
+.layerIntel {
+    border-color: rgba(56, 189, 248, 0.3);
+}
+
+.layerTransport {
+    border-color: rgba(245, 158, 11, 0.3);
+}
+
+.layerCollection {
+    border-color: rgba(16, 185, 129, 0.3);
+}

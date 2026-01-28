@@ -5,6 +5,8 @@
 .main {
   padding-top: 104px;
   /* Header height + banner height */
+  position: relative;
+  z-index: 1;
 }
 
 /* ============================================
@@ -30,21 +32,94 @@
   position: absolute;
   top: -200px;
   left: -200px;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, var(--cyan-glow) 0%, transparent 70%);
-  animation: float 8s ease-in-out infinite;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(0, 255, 255, 0.25) 0%, transparent 70%);
+  animation: heroFloat 8s ease-in-out infinite, heroPulse 4s ease-in-out infinite;
 }
 
 .heroGlow2 {
   position: absolute;
   bottom: -200px;
   right: -200px;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(255, 107, 53, 0.2) 0%, transparent 70%);
-  animation: float 10s ease-in-out infinite;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255, 0, 255, 0.25) 0%, transparent 70%);
+  animation: heroFloat 10s ease-in-out infinite, heroPulse 5s ease-in-out infinite;
   animation-delay: -3s;
+}
+
+/* Radar Ping Effect */
+.heroBackground::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 400px;
+  height: 400px;
+  margin-top: -200px;
+  margin-left: -200px;
+  border: 2px solid rgba(0, 255, 255, 0.1);
+  border-radius: 50%;
+  animation: radarPing 3s ease-out infinite;
+}
+
+.heroBackground::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 600px;
+  height: 600px;
+  margin-top: -300px;
+  margin-left: -300px;
+  border: 1px solid rgba(0, 255, 255, 0.05);
+  border-radius: 50%;
+  animation: radarPing 3s ease-out infinite 1s;
+}
+
+@keyframes radarPing {
+  0% {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes heroFloat {
+
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+
+  25% {
+    transform: translateY(-20px) translateX(10px);
+  }
+
+  50% {
+    transform: translateY(-40px) translateX(-10px);
+  }
+
+  75% {
+    transform: translateY(-20px) translateX(20px);
+  }
+}
+
+@keyframes heroPulse {
+
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 .heroContent {
@@ -52,15 +127,29 @@
   z-index: 1;
   text-align: center;
   max-width: 900px;
+  animation: heroEntrance 1s ease-out;
+}
+
+@keyframes heroEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .heroContent h1 {
   margin-bottom: var(--space-6);
   margin-top: var(--space-6);
-  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-size: clamp(2.5rem, 8vw, 5rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.1;
+  text-shadow: 0 0 60px rgba(0, 255, 255, 0.3);
 }
 
 .heroSubtitle {
@@ -70,6 +159,7 @@
   max-width: 700px;
   margin-left: auto;
   margin-right: auto;
+  animation: heroEntrance 1s ease-out 0.2s both;
 }
 
 .heroCtas {
@@ -78,6 +168,7 @@
   justify-content: center;
   flex-wrap: wrap;
   margin-bottom: var(--space-12);
+  animation: heroEntrance 1s ease-out 0.4s both;
 }
 
 .heroStats {
@@ -86,7 +177,8 @@
   gap: var(--space-8);
   flex-wrap: wrap;
   padding-top: var(--space-8);
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid rgba(0, 255, 255, 0.2);
+  animation: heroEntrance 1s ease-out 0.6s both;
 }
 
 .stat {
@@ -94,18 +186,35 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-1);
+  position: relative;
 }
 
 .statValue {
-  font-size: var(--text-2xl);
+  font-size: var(--text-3xl);
   font-weight: 700;
   color: var(--cyan);
   font-family: var(--font-mono);
+  text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+  animation: statGlow 2s ease-in-out infinite;
+}
+
+@keyframes statGlow {
+
+  0%,
+  100% {
+    text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+  }
+
+  50% {
+    text-shadow: 0 0 40px rgba(0, 255, 255, 0.8), 0 0 60px rgba(0, 255, 255, 0.4);
+  }
 }
 
 .statLabel {
   font-size: var(--text-sm);
   color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 /* ============================================
@@ -211,30 +320,78 @@
    CTA SECTION
    ============================================ */
 .cta {
-  padding: var(--space-16) var(--space-4);
+  padding: var(--space-20) var(--space-4);
+  position: relative;
 }
 
 .ctaCard {
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto;
   text-align: center;
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.1) 0%, rgba(255, 107, 53, 0.1) 100%);
-  border: 1px solid var(--border-subtle);
+  background: linear-gradient(135deg, rgba(0, 255, 255, 0.08) 0%, rgba(255, 0, 255, 0.08) 50%, rgba(0, 255, 136, 0.05) 100%);
   border-radius: var(--radius-xl);
-  padding: var(--space-12) var(--space-6);
+  padding: var(--space-16) var(--space-8);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated border */
+.ctaCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(90deg,
+      var(--accent-primary),
+      var(--accent-secondary),
+      var(--accent-tertiary),
+      var(--accent-primary));
+  background-size: 300% 100%;
+  animation: ctaBorderGlow 4s linear infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Inner glow */
+.ctaCard::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+  box-shadow: 0 0 30px 10px rgba(0, 255, 255, 0.3);
+}
+
+@keyframes ctaBorderGlow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 300% 50%;
+  }
 }
 
 .ctaCard h2 {
   margin-bottom: var(--space-4);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  text-shadow: 0 0 40px rgba(0, 255, 255, 0.4);
 }
 
 .ctaCard p {
   font-size: var(--text-lg);
-  color: var(--text-muted);
-  margin-bottom: var(--space-8);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-10);
   max-width: 600px;
   margin-left: auto;
   margin-right: auto;
+  line-height: 1.7;
 }
 
 .ctaButtons {

@@ -4,7 +4,7 @@
     left: 0;
     right: 0;
     z-index: var(--z-sticky);
-    background: rgba(15, 23, 42, 0.95);
+    background: rgba(10, 0, 21, 0.95);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border-subtle);
     /* Account for the alert banner */
@@ -27,23 +27,75 @@
     gap: var(--space-3);
     text-decoration: none;
     color: var(--text-primary);
+    position: relative;
 }
 
 .logoIcon {
     width: 36px;
     height: 36px;
-    background: linear-gradient(135deg, var(--cyan), var(--orange));
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
     border-radius: var(--radius-md);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.25rem;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    animation: iconPulse 3s infinite;
+    z-index: 10;
+}
+
+@keyframes iconPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        transform: scale(1);
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(255, 0, 255, 0.6);
+        transform: scale(1.05);
+    }
 }
 
 .logoText {
     font-weight: 800;
     font-size: 1.25rem;
     letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #fff, var(--accent-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+}
+
+.ussyBadge {
+    font-size: 0.6rem;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    padding: 3px 8px;
+    background: rgba(255, 0, 255, 0.1);
+    border: 1px solid var(--accent-secondary);
+    border-radius: var(--radius-full);
+    color: var(--accent-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.2);
+    animation: badgeGlow 4s infinite;
+}
+
+@keyframes badgeGlow {
+
+    0%,
+    100% {
+        border-color: var(--accent-secondary);
+        box-shadow: 0 0 10px rgba(255, 0, 255, 0.2);
+    }
+
+    50% {
+        border-color: var(--accent-primary);
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    }
 }
 
 /* Navigation */
