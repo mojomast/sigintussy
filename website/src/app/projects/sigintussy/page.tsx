@@ -40,11 +40,11 @@ export default function SigintussyPage() {
                             Demonstrating the power of the Ussyverse stack.
                         </p>
                         <div style={{ marginTop: '3rem', display: 'flex', gap: '1rem', justifyContent: 'center' }}>
-                            <Link href="/get-started" className="btn btn-primary btn-lg">
-                                Deploy Sensor
+                            <Link href="/projects/sigintussy/dashboard" className="btn btn-primary btn-lg">
+                                View Live Dashboard
                             </Link>
-                            <Link href="/docs" className="btn btn-secondary btn-lg">
-                                Documentation
+                            <Link href="/get-started" className="btn btn-secondary btn-lg">
+                                Deploy Sensor
                             </Link>
                         </div>
                     </div>
